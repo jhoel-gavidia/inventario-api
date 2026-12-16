@@ -164,7 +164,7 @@ java -jar target/inventario-api-0.0.1-SNAPSHOT.jar
 ## Seguridad y autenticación
 
 - Autenticación **stateless** con **JWT** almacenado en una **cookie `access_token`** (no en `localStorage`).
-- La cookie se emite con `HttpOnly`, `Secure`, `SameSite=None` y `Path=/`, con una vigencia de **2 horas**.
+- La cookie se emite con `HttpOnly`, `Path=/` y vigencia de **2 horas**. Los atributos `Secure` y `SameSite` son configurables por entorno (`COOKIE_SECURE`, `COOKIE_SAME_SITE`; por defecto `true` y `None`). Para desarrollo local por HTTP usar `COOKIE_SECURE=false` y `COOKIE_SAME_SITE=Lax`.
 - El `JwtAuthenticationFilter` lee el token desde la cookie, valida la firma/expiración y verifica que el `jti` no esté revocado (blacklist en memoria).
 - **CSRF deshabilitado** (API stateless) y **CORS** restringido a `CORS_ALLOWED_ORIGIN` con credenciales habilitadas.
 - **Rate limiting** en `POST /api/v1/auth/login` con Bucket4j: **5 intentos por IP cada 15 minutos**; al excederlos responde `429` con header `Retry-After`.
@@ -196,21 +196,21 @@ Base URL: `/api/v1`
 
 | Método | Ruta | Rol | Descripción |
 |---|---|---|---|
-| `GET` | `/productos` | USER, ADMIN | Lista productos (filtros opcionales: `search`, `estado`, `categoriaId`, `stockMaximo`; por defecto solo activos) |
+| `GET` | `/productos` | USER, ADMIN | Lista productos (filtros opcionales: `search`, `estado`, `categoriaId`, `stockMaximo`; si se omite `estado` devuelve activos e inactivos) |
 | `GET` | `/productos/{id}` | USER, ADMIN | Obtiene un producto por id |
 | `POST` | `/productos` | ADMIN | Crea un producto |
 | `PUT` | `/productos/{id}` | ADMIN | Actualiza un producto |
-| `DELETE` | `/productos/{id}` | ADMIN | Elimina un producto |
+| `DELETE` | `/productos/{id}` | ADMIN | Desactiva un producto (eliminación lógica, `estado=false`) |
 
 ### Categorías
 
 | Método | Ruta | Rol | Descripción |
 |---|---|---|---|
-| `GET` | `/categorias` | USER, ADMIN | Lista categorías (filtros opcionales: `search`, `estado`; por defecto solo activas) |
+| `GET` | `/categorias` | USER, ADMIN | Lista categorías (filtros opcionales: `search`, `estado`; si se omite `estado` devuelve activas e inactivas) |
 | `GET` | `/categorias/{id}` | USER, ADMIN | Obtiene una categoría |
 | `POST` | `/categorias` | ADMIN | Crea una categoría |
 | `PUT` | `/categorias/{id}` | ADMIN | Actualiza una categoría |
-| `DELETE` | `/categorias/{id}` | ADMIN | Elimina (soft delete) una categoría |
+| `DELETE` | `/categorias/{id}` | ADMIN | Desactiva una categoría (eliminación lógica) |
 
 ### Movimientos
 
@@ -224,7 +224,7 @@ Base URL: `/api/v1`
 
 | Método | Ruta | Rol | Descripción |
 |---|---|---|---|
-| `GET` | `/usuarios` | ADMIN | Lista usuarios (filtros opcionales: `search`, `rol`, `estado`; por defecto solo activos) |
+| `GET` | `/usuarios` | ADMIN | Lista usuarios (filtros opcionales: `search`, `rol`, `estado`; si se omite `estado` devuelve activos e inactivos) |
 | `GET` | `/usuarios/{id}` | ADMIN | Obtiene un usuario |
 | `POST` | `/usuarios` | ADMIN | Crea un usuario |
 | `PUT` | `/usuarios/{id}` | ADMIN | Actualiza un usuario |
