@@ -94,7 +94,7 @@ class ProductoServiceIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void obtenerTodos_noDebeRetornarProductosEliminados() {
+    void obtenerTodos_conEstadoActivo_noDebeRetornarProductosEliminados() {
 
         // Arrange
         productoService.eliminar(producto.getId());
@@ -110,7 +110,7 @@ class ProductoServiceIntegrationTest extends AbstractIntegrationTest {
         ));
 
         // Act
-        List<ProductoResponse> productos = productoService.obtenerTodos(null, null, null, null);
+        List<ProductoResponse> productos = productoService.obtenerTodos(null, true, null, null);
 
         // Assert
         assertThat(productos).hasSize(1);

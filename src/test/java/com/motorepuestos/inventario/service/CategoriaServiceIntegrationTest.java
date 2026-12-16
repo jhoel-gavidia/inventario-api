@@ -286,7 +286,7 @@ class CategoriaServiceIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void obtenerTodos_noDebeRetornarCategoriasEliminadas() {
+    void obtenerTodos_conEstadoActivo_noDebeRetornarCategoriasEliminadas() {
 
         // Arrange
         categoriaService.eliminar(categoria.getId());
@@ -296,7 +296,7 @@ class CategoriaServiceIntegrationTest extends AbstractIntegrationTest {
         categoriaService.crear(request);
 
         // Act
-        List<CategoriaResponse> categorias = categoriaService.obtenerTodos(null, null);
+        List<CategoriaResponse> categorias = categoriaService.obtenerTodos(null, true);
 
         // Assert
         assertThat(categorias).hasSize(1);
