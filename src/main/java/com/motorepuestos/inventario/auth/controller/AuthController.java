@@ -10,7 +10,7 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
@@ -25,7 +25,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Duration;
 
-@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
@@ -34,6 +33,20 @@ public class AuthController {
 
     private final AuthService authService;
     private final UsuarioService usuarioService;
+    private final boolean cookieSecure;
+    private final String cookieSameSite;
+
+    public AuthController(
+            AuthService authService,
+            UsuarioService usuarioService,
+            @Value("${app.cookie.secure:true}") boolean cookieSecure,
+            @Value("${app.cookie.same-site:None}") String cookieSameSite
+    ) {
+        this.authService = authService;
+        this.usuarioService = usuarioService;
+        this.cookieSecure = cookieSecure;
+        this.cookieSameSite = cookieSameSite;
+    }
 
     @PostMapping("/login")
     public ResponseEntity<Void> login(
@@ -98,8 +111,8 @@ public class AuthController {
 
         return ResponseCookie.from(ACCESS_TOKEN_COOKIE, value)
                 .httpOnly(true)
-                .secure(true)
-                .sameSite("None")
+                .secure(cookieSecure)
+                .sameSite(cookieSameSite)
                 .path("/")
                 .maxAge(maxAge)
                 .build();
