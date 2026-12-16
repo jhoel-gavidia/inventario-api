@@ -30,12 +30,10 @@ public class UsuarioQueryServiceImpl implements UsuarioQueryService {
 
     @Override
     public List<UsuarioResponse> obtenerTodos(String search, Rol rol, Boolean estado) {
-        Boolean estadoFiltro = estado != null ? estado : Boolean.TRUE;
-
         Specification<Usuario> specification = Specification
                 .where(UsuarioSpecifications.conBusqueda(search))
                 .and(UsuarioSpecifications.conRol(rol))
-                .and(UsuarioSpecifications.conEstado(estadoFiltro));
+                .and(UsuarioSpecifications.conEstado(estado));
 
         return usuarioRepository.findAll(specification, Sort.by(Sort.Direction.ASC, "username"))
                 .stream()

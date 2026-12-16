@@ -138,7 +138,7 @@ class UsuarioServiceIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void obtenerTodos_noDebeRetornarUsuariosInactivos() {
+    void obtenerTodos_conEstadoActivo_noDebeRetornarUsuariosInactivos() {
 
         // Arrange
         Usuario inactivo = new Usuario();
@@ -149,7 +149,7 @@ class UsuarioServiceIntegrationTest extends AbstractIntegrationTest {
         usuarioRepository.save(inactivo);
 
         // Act
-        List<UsuarioResponse> usuarios = usuarioService.obtenerTodos(null, null, null);
+        List<UsuarioResponse> usuarios = usuarioService.obtenerTodos(null, null, true);
 
         // Assert
         assertThat(usuarios).hasSize(1);
