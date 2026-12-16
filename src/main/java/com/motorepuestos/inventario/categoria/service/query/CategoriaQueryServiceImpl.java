@@ -30,11 +30,9 @@ public class CategoriaQueryServiceImpl implements CategoriaQueryService {
 
     @Override
     public List<CategoriaResponse> obtenerTodos(String search, Boolean estado) {
-        Boolean estadoFiltro = estado != null ? estado : Boolean.TRUE;
-
         Specification<Categoria> specification = Specification
                 .where(CategoriaSpecifications.conBusqueda(search))
-                .and(CategoriaSpecifications.conEstado(estadoFiltro));
+                .and(CategoriaSpecifications.conEstado(estado));
 
         return categoriaRepository.findAll(specification, Sort.by(Sort.Direction.ASC, "nombre"))
                 .stream()

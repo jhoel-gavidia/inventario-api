@@ -29,11 +29,9 @@ public class ProductoQueryServiceImpl implements ProductoQueryService {
 
     @Override
     public List<ProductoResponse> obtenerTodos(String search, Boolean estado, Long categoriaId, Integer stockMaximo) {
-        Boolean estadoFiltro = estado != null ? estado : Boolean.TRUE;
-
         Specification<Producto> specification = Specification
                 .where(ProductoSpecifications.conBusqueda(search))
-                .and(ProductoSpecifications.conEstado(estadoFiltro))
+                .and(ProductoSpecifications.conEstado(estado))
                 .and(ProductoSpecifications.conCategoriaId(categoriaId))
                 .and(ProductoSpecifications.conStockMaximo(stockMaximo));
 
